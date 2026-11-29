@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 EMPTY_FILES = "没有登记文件"
+REVIEW_ROUND_LIMIT = 3
 
 
 def v2_ok(state):
@@ -21,10 +22,14 @@ class Check:
     def __init__(self, root, final=False):
         self.root = root.resolve()
         self.final = final
-        self.result = {"passed": [], "failed": [], "unchecked": []}
+        self.result = {"passed": [], "failed": [], "unchecked": [], "warnings": []}
 
     def add(self, level, at, message):
         self.result[level].append({"at": at, "message": message})
+
+    def warn(self, at, message):
+        """留痕但不影响退出码：轮次上限、需要披露的超限项。"""
+        self.result["warnings"].append({"at": at, "message": message})
 
     def require(self, condition, at, message):
         if not condition:
@@ -137,7 +142,7 @@ class Check:
             if valid_limit:
                 self.require(len(revisions) <= limit, at, "实际修订超过当前预算，需核对授权与登记")
 
-        review_ids, readers, passes = set(), {}, set()
+        review_ids, readers, passes, rounds = set(), {}, set(), {}
         for n, review in enumerate(self.seq(state.get("reviews"), "reviews")):
             at = f"reviews[{n}]"
             review = self.obj(review, at)
@@ -206,6 +211,14 @@ class Check:
                 reader_entries.append((app, status, matches))
             if kind == "reader" and valid_id:
                 readers[rid] = reader_entries
+            if kind == "content":
+                for target in targets:
+                    rounds[target] = rounds.get(target, 0) + 1
+        for fid in sorted(rounds):
+            if rounds[fid] > REVIEW_ROUND_LIMIT:
+                self.warn("files." + fid,
+                          "已登记 %d 轮内容评审（上限 %d）：第 %d 轮起需在 交付状态.md 写明「第 N 轮仍未收敛的原因」"
+                          % (rounds[fid], REVIEW_ROUND_LIMIT, REVIEW_ROUND_LIMIT + 1))
         reading = self.obj(state.get("reading"), "reading")
         status = reading.get("status")
         self.require(status in ("计划中", "已完成", "部分覆盖", "未完成", "跳过"), "reading", "无效试读状态")

@@ -55,7 +55,7 @@ A case is marked **†** when its rule is new and had no case at the time of wri
 - **F32** The four values of "the round has no executable action" sat in the main file, though the Author uses them only at the stop decision → moved to the protocol section "Delivery Check", then brought back when the fifth pass showed every branch reads it.
 - **F38** A block that every round reads sat in its own file, and two tests replaced "how often is it read": does every branch read it, and is it a test or a format → two blocks came back: the five file-location rules, and the four values of an executable action.
 - **F50** The main file stopped being one page, and a split brings a new risk: nobody reads a pointer → do not split for a word count; add the trigger when someone reports a pointer they did not follow.
-- **F74** Rounds two to seven each paid two cold starts and a full-text read, and no round wrote down which open item it answered, so the cost of a round and the reason for it were both invisible → a round after the first opens on a named open item with the elapsed minutes of the round before it, and a reused route is an agent that the session already holds.
+- **F74** Rounds two to seven each paid two cold starts and a full-text read, and no round wrote down which open item it answered, so the cost of a round and the reason for it were both invisible → a round after the first opens on a named open item with the elapsed minutes of the round before it; since 2026-11-30, that item is a high or medium one. A reused route is an agent that the session already holds.
 
 ## C06 · A boundary that lives only in a sentence decays
 
@@ -123,7 +123,7 @@ A case is marked **†** when its rule is new and had no case at the time of wri
 
 ## Anchor Ledger
 
-Eleven rules have a real anchor. Fifteen carry an inference only, and each one is a **deletion candidate, not a reason to keep it**. Three of the fifteen are new and have no case yet — F60, F61, and the channel rule of checklist C5: give each one chance. Read the class before you delete one.
+Eleven rules have a real anchor. Sixteen carry an inference only, and each one is a **deletion candidate, not a reason to keep it**. Four of the sixteen are new and have no case yet — F60, F61, the channel rule of checklist C5, and the round-opening condition of 2026-11-30: give each one chance. Read the class before you delete one.
 
 | Rule | Class | Anchor |
 |---|---|---|
@@ -156,8 +156,9 @@ Inference only. One line per rule, so that a rule can be retired on its own:
 - The relation sentence of a landing anchor — C09, F60. New, no case yet.
 - The source of a state or an input in an acceptance row — C09, F61. New, no case yet.
 - The channel that an assertion reads and the channel under test — C09, no ID yet. New, no case yet.
+- The round-opening condition that admits a high or medium item only — C05 and C13, inference. New, no case yet.
 
-The three rules marked "new, no case yet" arrived with the 2026-11-27 change. Give each one chance. The channel rule has no case and no ID: give it an ID on the day a failure arrives, and until then do not delete it for having no anchor — it has not had its chance.
+Three of the four rules marked "new, no case yet" arrived with the 2026-11-27 change; the round-opening condition arrived with the 2026-11-30 change. Give each one chance. The channel rule has no case and no ID: give it an ID on the day a failure arrives, and until then do not delete it for having no anchor — it has not had its chance.
 
 ## Pass Log
 
@@ -170,7 +171,8 @@ Each pass kept its lesson. The lesson is a rule now; the class holds it.
 | 2026-11-24, third: move the details down, change no test | Deleted no test and added no mechanism; moved the sections that serve one test only into `references/`; deleted the repeated copies | **A pointer silently removes a test.** Only an independent read-only review that compares each line with the backup found the two lost tests (C07) |
 | 2026-11-24, fourth: wording only | Five strength words, one form each; heavy sentences split at the clause boundary; then the six reference files took the same treatment | Four kinds of damage follow a wording pass, and none of them is visible to the Author's own read (C07) |
 | 2026-11-24, fifth: two blocks came back | Two tests replaced "how often is it read": does every branch read it, and is it a test or a format | Placement follows consumption, not frequency (C05) |
-| 2026-11-27: the live task | One plan, seven rounds, twelve versions, three to six high problems each round, each one holding against the code. Five changes proposed: four adopted, three rejected | Reuse is a safety duty, not a saving (C07); a diff reads no cross-text contradiction (C07); a count decides no close (C04) |
+| 2026-11-27: the live task | One plan, seven rounds, twelve versions, three to six high problems each round, each one holding against the code. Five changes proposed: four adopted, three rejected | Reuse is a safety duty, not a saving (C07); a diff reads no cross-text contradiction (C07); a count decides no close (C04). The round-opening condition was tightened after this run, to a high or medium item only: the seven rounds are not the normal length |
 | 2026-11-30: the text gate | Four rules: the gate before a dispatch, the regression reading of `--prev`, the named round with its minutes, and the slice with its sheet. No test deleted; no route removed | A finding that one search settles does not become cheaper by reviewing it again (C09); a cost that no artifact records cannot be judged (C05) |
+| 2026-11-30: the round-opening condition | One rule in "Rounds": a round opens on a high or medium item only, a low item rides the round that another item opens, and a loop of low items only closes at once. The limit of ten stayed. The Closure Table gained three named positions and the recurrence clause | A round that scans the full text is the cost; an item that the next round repairs needs no scan of its own (C05); a close that names no position closes nothing (C09) |
 
 **The lesson of the eight passes on 2026-11-22 and 2026-11-23** is more useful than the number of attempts: to judge whether a test can be used, first check whether all its operands sit inside the text under review. See F48.

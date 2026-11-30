@@ -114,7 +114,7 @@ A reviewer must not ask again for a precondition that was downgraded correctly. 
 
 ## Rounds and Alternative Solutions
 
-**A round after the first opens on a named open item.** Write the open item that the round answers in the record before the dispatch, with the elapsed minutes of the round before it. A round with no named open item does not open; use the close rules of section 4. The elapsed minutes are one fact in the record, not a condition of the next round.
+**A round after the first opens on a named open item of high or medium severity.** Write the open item that the round answers in the record before the dispatch, with its severity and the elapsed minutes of the round before it. A round with no such open item does not open; use the close rules of section 4. A low item is recorded and repaired inside a round that another item opens; it opens no round of its own. When only low items are open, close the loop with one of the three delivery forms. The elapsed minutes are one fact in the record, not a condition of the next round.
 
 One route uses one agent. Different routes use different agents. The Author's own review is not an independent route. Stop when the pass conditions are true. Ten rounds is a ceiling, not a target.
 
@@ -286,7 +286,7 @@ Write one row for each open item. Record how it was resolved.
 | R1F-02 | Adversarial | Resolved | Section 3, "three-state guard", item 2 | - |
 | R2G-01 | Goal and Implementation | Open | - | Decision 4 decides again |
 
-A status has three values: **resolved**, **partly resolved**, or **unresolved**. For "partly resolved", write what is still missing. The Evidence position of a resolved item must point to a named position in the plan text. If it does not, count the item as open. The whole work of a reused route is to check the positions that this table cites.
+A status has three values: **resolved**, **partly resolved**, or **unresolved**. For "partly resolved", write what is still missing. The Evidence position of a resolved item must point to a named position in the plan text: a section title, a rule line, or an acceptance item. If it does not, count the item as open. A problem that comes back under a new ID, with no position that carries the repair, is the same open item: write both IDs in one row. The whole work of a reused route is to check the positions that this table cites.
 
 ### Revision Table (in the record)
 

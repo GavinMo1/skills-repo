@@ -1,6 +1,16 @@
 # AGENTS.md
 
-本仓库是 agent skill 的**唯一真源**。`C:\Users\27017\.agents\skills` 下的 9 个 skill 目录是本仓库 `skills/` 的 junction，改这里就等于改那边。（本仓库 `skills/` 里目前有 10 个目录，`plan-review-loop-en` 没有建 junction。）
+本仓库是 agent skill 的**唯一真源**。`%USERPROFILE%\.agents\skills` 下的各 skill 目录是本仓库 `skills/<name>` 的 junction，改这里就等于改那边。
+
+**链接有没有缺，现场数，不要记数字**（记死的数字已经错过一次：早年那句写的是「10 个目录、`plan-review-loop-en` 没有 junction」，照它读的 agent 会去给一条已经存在的链接重复建链）：
+
+```powershell
+(Get-ChildItem skills -Directory).Count                      # 仓库里有几个 skill
+(Get-ChildItem $env:USERPROFILE\.agents\skills -Force |
+  Where-Object { $_.LinkType -eq 'Junction' }).Count         # 建了几条链接
+```
+
+两个数相等、且每条都能穿透读到 `SKILL.md`，才算齐；少的那条用 `node bin/cli.mjs add <name> --link` 补，不要手搓链接。
 
 ## 结构
 
@@ -111,5 +121,5 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 
 ## 相关
 
-- 本机安装目录的组织方式、junction 断裂修复：`C:\Users\27017\.agents\skills\README.md`
-- 安装目录里的 agent 行为约束：`C:\Users\27017\.agents\skills\AGENTS.md`
+- 本机安装目录的组织方式、junction 断裂修复：`%USERPROFILE%\.agents\skills\README.md`
+- 安装目录里的 agent 行为约束：`%USERPROFILE%\.agents\skills\AGENTS.md`

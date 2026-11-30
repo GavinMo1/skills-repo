@@ -356,6 +356,25 @@ Each deletion kept its protection aim, and the mechanism changed. The class name
 8. **Do all the operands of a new test sit inside the text under review?** A test that needs outside information becomes a new review again and again.
 9. **Which reader owns this content?** The plan holds only what "the Execution Agent does a wrong action without it". Everything else goes into the record. A rule names the Execution Agent, the User, or the Author. It names no "person", "reader", or "implementer".
 
+## Change: 2026-11-30 · The text gate, the named round, and the slice
+
+Four rules arrived on one date. Each one moves out of a round the work that no round can settle, and none of them deletes a test.
+
+| Rule | Class | Anchor | What it keeps |
+|---|---|---|---|
+| The text gate before a dispatch | C09 | 2026-11-27, rounds five to seven: most highs were location, branch, name, and constant items, each one cheaper to catch with one search | The round keeps the judgment that no search can settle |
+| The regression reading of `--prev` | C07 | v8 dropped v7's `+1` while the Closure Table said resolved | A position that a closed item cites stays closed |
+| A round after the first opens on a named open item, with the elapsed minutes of the round before it | C05 | Rounds two to seven paid two cold starts each, and no round named the item it answered | The cost of a round stays visible where the round is opened |
+| The slice and the invariant sheet | C05, C01 | The same run: fourteen cold starts, each one reading the full text | The cross-text property that a diff cannot see stays visible without a full read by every route |
+
+**This is not F65.** F65 stopped a round on a count of finding classes, so a count took the judge's seat. The gate removes a class of finding before the round exists, and it closes nothing.
+
+**The gate is not a proxy in the sense of C04.** It decides only what the text decides, it reports no severity, and it enters no count. A FAIL here is a fact about the text: the file is not there, the name already exists, the row is missing, the message set is absent. The judgment "is this the right design" stays with the round.
+
+**One full scan route each round stays.** The slice changes what the other routes read, not what the scan route reads. See "One trade, two rules".
+
+**What this change refused, again**: review only the diff (F64), a stop at a class count (F65), and the exit that skips the review (F49). A later pass that wants one of them reads this section first.
+
 ## Known Residual Risks
 
 Each risk stays open. The parenthetical is the class whose rules it strains.
@@ -367,6 +386,8 @@ Each risk stays open. The parenthetical is the class whose rules it strains.
 - **The boundary between partial delivery and an exit without convergence** (C10) can split a plan that is "a little wrong everywhere" into a partial delivery. When that happens, tighten the rule: each of the three end questions for the ready part has a direct answer. If one has none, exit the whole plan without convergence.
 - **Tier B "change one component" overlaps "local repair" of the Adversarial route** (C04). The overlap is not a problem. When the two routes agree, merge the two problems.
 - **One limit of ten rounds lets a Light level use all ten** (C13). The limit is not a permission. A plan that meets the pass test should stop at once. Watch the failure "we still have rounds, so review once more". Do not change the limit when you see it. Check first whether that round has an executable action.
+- **The text gate proves existence, not decision** (C09). An anchor that resolves passes the gate, and the same anchor can still name a symbol that does not decide the step. The sentence that names the deciding symbol is the part that no gate carries. When a round reports "the anchor is right and the decision sits elsewhere", keep the sentence and do not answer it with the gate. F60 holds that case.
+- **A slice route cannot see a contradiction that carries no boundary word** (C01). The sheet carries each sentence with a delivery word, a stop word, a permission, or a prohibition. Two sections can state the same fact in different words and never reach the sheet. **Signal**: the scan route reports a contradiction and no slice route does, and neither sentence holds a boundary word. **What to do**: add the word to the pattern of the sheet, and read the sheet against the slice. Do not return every route to the full text; F13 and "One trade, two rules" hold that cost.
 - **Prose about code has an accuracy ceiling** (C09, C12). A plan that restates the code keeps one class of finding alive however many rounds it runs: the plan names the wrong location, the wrong branch, or a name that does not exist. Observed 2026-11-27: rounds five to seven of a seven-round run produced mostly this class, and each finding was real, and each one was cheaper to catch in code than in prose. **Signal**: in one round, more than half of the high findings are of this class (location, branch, name, byte arithmetic). **What to do**: report it to the User as "this should move to code", and let the User decide. The Author passes it upward, once per round at most. **This is not an exit gate**: a count decides no close (C04, F10, F65). **Why not a rule**: the cheap part of this class is scriptable — a landing anchor, a name mark, the source column — and what is left is the residue that no wording removes.
 
 ## Field Sample: 2026-11-27

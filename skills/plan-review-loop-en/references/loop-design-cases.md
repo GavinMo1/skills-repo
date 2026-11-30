@@ -55,6 +55,7 @@ A case is marked **†** when its rule is new and had no case at the time of wri
 - **F32** The four values of "the round has no executable action" sat in the main file, though the Author uses them only at the stop decision → moved to the protocol section "Delivery Check", then brought back when the fifth pass showed every branch reads it.
 - **F38** A block that every round reads sat in its own file, and two tests replaced "how often is it read": does every branch read it, and is it a test or a format → two blocks came back: the five file-location rules, and the four values of an executable action.
 - **F50** The main file stopped being one page, and a split brings a new risk: nobody reads a pointer → do not split for a word count; add the trigger when someone reports a pointer they did not follow.
+- **F74** Rounds two to seven each paid two cold starts and a full-text read, and no round wrote down which open item it answered, so the cost of a round and the reason for it were both invisible → a round after the first opens on a named open item with the elapsed minutes of the round before it, and a reused route is an agent that the session already holds.
 
 ## C06 · A boundary that lives only in a sentence decays
 
@@ -70,6 +71,7 @@ A case is marked **†** when its rule is new and had no case at the time of wri
 - **F36** Nine forms of strength carried two levels, and two heavy sentences held two requirements each at a clause boundary → the five strength words, one form each; a clause boundary carries no second requirement.
 - **F37** A wording pass produced four kinds of damage — a prohibition became neutral guidance, a clause of a list went missing, a conjunction became a disjunction, an exception test became an example — each found by a read-only re-review, never by the Author's own check → the four kinds are a check list for any wording pass.
 - **F62** Three versions of one plan broke an earlier repair: v8 dropped the `+1` that v7 had put in, v11 landed on a position that did not match the decision, and v12 moved an order. The Closure Table still said resolved, and the repair read only the passage it changed → reuse is a safety duty, not only a saving. Observed on 2026-11-27, seven rounds, v12.
+- **F73** v8 dropped the `+1` that v7 had put in, and the Closure Table called that position resolved, so the next reader re-opened a question that one comparison of two texts would have answered → the regression reading of `--prev`: a token that the previous version carried and this version no longer holds is a regression, whatever the table says.
 
 ## C08 · The rule text does not fix the reader's action
 
@@ -89,6 +91,7 @@ A case is marked **†** when its rule is new and had no case at the time of wri
 - **F61 †** A fixture wrote the state that the entry point writes: the assertion passed and the entry point itself never ran → the second column of the acceptance table, with a producer named for a production path.
 - **F68 ⋄** The rule required a producer for a claimed production path, and it did not say which class a cell falls into when no producer can be written, so the claim stayed assertable and out of reach of a search → a cell that names neither counts as hand-made. A rule that names the good case and not the empty case leaves the empty case to the reader.
 - **F71** A log event name invented in v9 was cited as existing behaviour for four versions, and one search showed zero hits: the name read exactly like a real one, and no reviewer had a basis inside the text to tell → every name in the plan carries a mark at its first appearance, `(new)` or `(existing: <file> :: <symbol>)`.
+- **F72** Rounds five to seven of the 2026-11-27 run produced mostly location, branch, name, and constant findings: each one was real, and each one was cheaper to catch with one search than with one prose read → the text gate before a dispatch, and the rule that a round reporting what the gate could catch is a defect of the gate.
 
 ## C10 · A two-valued decision is applied to a result that is partly good
 
@@ -120,7 +123,7 @@ A case is marked **†** when its rule is new and had no case at the time of wri
 
 ## Anchor Ledger
 
-Eight rules have a real anchor. Fifteen carry an inference only, and each one is a **deletion candidate, not a reason to keep it**. Three of the fifteen are new and have no case yet — F60, F61, and the channel rule of checklist C5: give each one chance. Read the class before you delete one.
+Eleven rules have a real anchor. Fifteen carry an inference only, and each one is a **deletion candidate, not a reason to keep it**. Three of the fifteen are new and have no case yet — F60, F61, and the channel rule of checklist C5: give each one chance. Read the class before you delete one.
 
 | Rule | Class | Anchor |
 |---|---|---|
@@ -132,6 +135,9 @@ Eight rules have a real anchor. Fifteen carry an inference only, and each one is
 | Reuse as a safety duty: the position of a closed item | C07 | 2026-11-27, seven rounds, v12: v8 dropped v7's `+1`, v11 landed on the wrong position, v12 moved an order, and the Closure Table said resolved each time |
 | The closed-position list of a round with no reusable route | C03 | 2026-11-27: the three original routes sat outside the plan session's sub-agent tree, rounds two to seven had no reusable route, and the regression check of closed items had no owner in any round |
 | Every name in the plan carries a mark at its first appearance | C09 | 2026-11-27: a log event name invented in v9 was cited as existing behaviour for four versions, and one search showed zero hits |
+| The text gate before a dispatch, and the round that answers a named open item | C09, C05 | 2026-11-27: rounds five to seven produced mostly location, branch, name, and constant items, and every round paid two cold starts while naming no open item |
+| The regression reading of `--prev` | C07 | 2026-11-27, v12: v8 dropped v7's `+1` while the Closure Table said resolved |
+| The slice with the invariant sheet, and the scan route that keeps the full text | C01, C05 | 2026-11-27: one section said "no delivery" and another said "delivery"; every route read the full text, fourteen times |
 
 Inference only. One line per rule, so that a rule can be retired on its own:
 
@@ -165,5 +171,6 @@ Each pass kept its lesson. The lesson is a rule now; the class holds it.
 | 2026-11-24, fourth: wording only | Five strength words, one form each; heavy sentences split at the clause boundary; then the six reference files took the same treatment | Four kinds of damage follow a wording pass, and none of them is visible to the Author's own read (C07) |
 | 2026-11-24, fifth: two blocks came back | Two tests replaced "how often is it read": does every branch read it, and is it a test or a format | Placement follows consumption, not frequency (C05) |
 | 2026-11-27: the live task | One plan, seven rounds, twelve versions, three to six high problems each round, each one holding against the code. Five changes proposed: four adopted, three rejected | Reuse is a safety duty, not a saving (C07); a diff reads no cross-text contradiction (C07); a count decides no close (C04) |
+| 2026-11-30: the text gate | Four rules: the gate before a dispatch, the regression reading of `--prev`, the named round with its minutes, and the slice with its sheet. No test deleted; no route removed | A finding that one search settles does not become cheaper by reviewing it again (C09); a cost that no artifact records cannot be judged (C05) |
 
 **The lesson of the eight passes on 2026-11-22 and 2026-11-23** is more useful than the number of attempts: to judge whether a test can be used, first check whether all its operands sit inside the text under review. See F48.

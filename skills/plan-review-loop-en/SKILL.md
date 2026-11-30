@@ -53,6 +53,8 @@ Other terms:
 - **Disclosed item**: a problem that was judged, that fails both gate questions, and that is still open.
 - **Landing anchor**: the position that a step changes, written as `file :: symbol` plus one sentence that names the symbol where the decision happens. It lives in the plan.
 - **Decision-evidence anchor**: the anchor behind a decision or behind a reported problem: the position, the passage, and the falsifiable condition. It lives in the record and in the report of a route. A landing anchor is not a decision-evidence anchor.
+- **Text gate**: the mechanical check of one frozen version, run before a dispatch. Its output is a FAIL, a WARN, or nothing. It is not a review: it has no severity, it reports no problem, and it decides no close. It lives in `scripts/check-plan.mjs`.
+- **Invariant sheet**: the part of a plan that a slice-local reader cannot see: each sentence that states a delivery, a stop, a permission, or a prohibition, with its plan line; the Decision rows; the No-go items; and the Core Preconditions. A route reads its slice and this sheet.
 
 ## Start
 
@@ -84,6 +86,7 @@ Budget: ten rounds maximum for all levels. If the User gives a smaller number, u
 | [Adversarial Route](references/adversarial-review.md) | Before you dispatch the Adversarial route. The Author and the route agent both read it. | Read all of it. | A risk list with no counterexample. |
 | [Alternative Route](references/alternative-review.md) | You start any tier of an alternative solution. You count the routes for a round. | Read all of it. | Candidates you cannot compare. A wrong round count. |
 | [Review Checklists](references/review-checklists.md) | You write a guard, a cleanup table, an acceptance assertion, or a Revision Table. The Adversarial route reads section A each round. | Read the section you hit, to the end. | An assertion that checks the exit code only. A table with the wrong row count. |
+| `scripts/check-plan.mjs` | You finish a version. You dispatch a slice route. | Run `--plan --record --prev`. Run `--sheet` for each slice route. Do not read the script. | A round spent on a position that one search settles. |
 | [Design Notes](references/loop-design.md) and [Design Cases](references/loop-design-cases.md) | You change a rule of this skill, or you delete a rule. You look up the case behind a rule. | Read all of the design notes. Read the cases file by class, for the ID you look up. | You delete a defense that an earlier failure built. |
 
 A daily review does not read the full checklists or the design notes. When you reach a section, read that section to the end. Do not use one sentence from it.
@@ -110,6 +113,8 @@ A false Core Precondition has two exits. Do not pass it without one of them.
 A reviewer must not ask again for a precondition that was downgraded correctly. The Author must not use a downgrade to avoid a dependency that can be removed.
 
 ## Rounds and Alternative Solutions
+
+**A round after the first opens on a named open item.** Write the open item that the round answers in the record before the dispatch, with the elapsed minutes of the round before it. A round with no named open item does not open; use the close rules of section 4. The elapsed minutes are one fact in the record, not a condition of the next round.
 
 One route uses one agent. Different routes use different agents. The Author's own review is not an independent route. Stop when the pass conditions are true. Ten rounds is a ceiling, not a target.
 
@@ -142,6 +147,8 @@ Check the request, the current implementation, and the existing mechanisms. Sepa
 6. **Acceptance**: a table of assertions that an agent can run.
 7. **When to stop and ask**: a false precondition, a scope beyond the authorization, and an open dispute.
 8. **Blind Spot List**: write the name of the blind spot and the condition that must bring you back.
+
+The text gate reads the form of these items and no judgment: the presence of each item; the landing anchors of item 4 and every name mark in the text; the four columns and the message set of item 6; and each `Decision N` that the text cites. The No-go items of item 5 feed the invariant sheet. A gate WARN names an item that is absent or unreadable; the content of that item is a matter of the round.
 
 Give every name in the plan a mark at its first appearance: `(new)`, or `(existing: <file> :: <symbol>)`. A log event name, a function name, a field name, and a state value all take the mark. **A name with no owner reads exactly like a real one.** The Execution Agent then searches for a thing that does not exist, or adds a log that the rest of the plan does not know about. One search of the marked name, in the frozen text or in the code, settles which case it is. **A name that exists but does not decide reads exactly like one that decides.** **A mark is not a landing anchor**: the mark proves that the name exists, and the landing anchor of item 4 proves that the name decides. A step that marks `onInbound` as existing still fails item 4.
 
@@ -210,9 +217,27 @@ The second column gives one of three values: **production path**, **hand-made fi
 
 Make one test here: **an assertion that checks the exit code only is not acceptable**. Two different causes often give the same code. Give the message set, or a measurement that separates the two causes. The other five rules are in [Review Checklists](references/review-checklists.md) "Acceptance Assertions": the message count, the source of the state and the input, the existence of the cited test cases, the content markers of a diff assertion, and the coverage self-check. For where an inserted guard lands, and its exemption, see section A4 of the same file. Read that section to the end when you write an assertion.
 
+### The text gate
+
+Run the text gate before you dispatch a route. The gate is `scripts/check-plan.mjs`. It reads the frozen version, the record, and the previous version in `archive/`.
+
+- A **FAIL** means the Author repairs the text. No route reads that version.
+- A **WARN** means the Author writes one line in the record for it, and dispatches.
+- The gate decides only what the text decides: an anchor that does not resolve, a name marked `(new)` that the repository already holds, an `(existing: <file> :: <symbol>)` mark that does not resolve, a `Decision N` with no row in the record, a resolved row with no evidence position, an acceptance row with no message set, and a token that the previous version carried and this version dropped.
+- The gate decides no goal, no scope, and no severity. A FAIL is not a problem item: it takes no stable ID and it enters no count.
+- **A round that reports a problem the gate could have caught is a defect of the gate.** Add the check to the script, not a rule to this file.
+- **A FAIL that the Author judges wrong is also a defect of the gate.** Write the reason in the record and repair the check. Do not repair the plan to satisfy a wrong check.
+- A gate pass is not a review and not a pass of the loop. It removes one class of finding from the round; it decides nothing about the other classes.
+
 ## 2. Dispatch the Independent Review
 
-A reviewer reads the full plan, plus the decision half of the record: the Decision Table and the Choice List, the evidence and the status of each Core Precondition, and the open items. The other half of the record is the review history: the Revision Table, the Closure Table, the version history, and the limits of each route. Give the second half to a reused route only. Do not give it to a scan route. A scan route that reads it inherits the conclusions of other routes. The Execution Agent reads the plan only. Do not give it either half.
+**The scan route reads the full text. Every other route reads its own slice plus the invariant sheet.** The slice is the part of the plan that the duty of the route names, in [Multi-Route Review](references/multi-route-review.md) "Duties". The sheet is the output of `check-plan.mjs --sheet`. It holds no review history, so the independence rule does not change. A route reports a problem outside its slice only through the sheet. A route that can place a finding on neither its slice nor the sheet reports the limit of its scope and stops.
+
+A reviewer reads the material of its route: the full text for a scan route, the slice and the sheet for another route. It also reads the decision half of the record: the Decision Table and the Choice List, the evidence and the status of each Core Precondition, and the open items. The other half of the record is the review history: the Revision Table, the Closure Table, the version history, and the limits of each route. Give the second half to a reused route only. Do not give it to a scan route. A scan route that reads it inherits the conclusions of other routes. The Execution Agent reads the plan only. Do not give it either half.
+
+**A route that a round reuses is an agent that this session already holds.** When the session cannot hold a route, that round has no reusable route: write the closed-position list and the line about the missing regression check as [Multi-Route Review](references/multi-route-review.md) "When no route can be reused" says. The new agent of a scan route stays new; it is not a reuse.
+
+**Read the previous version with `--prev`.** A token that the last reviewed version carried and this version dropped is a regression, whatever the Closure Table says. This check reads tokens, not sentences: it does not replace a reused route, and it does not decide an item.
 
 **Minimum setup for each round**: one reviewer that has not seen an earlier version does a full scan for new problems. It reads the full text and reports new problems. Each reused route checks the Closure Table only. It reads the plan text to check the cited positions. It does not do a full scan. The completion test of a scan route is the full text. The completion test of a reused route is every position that the Closure Table cites, including the rows whose status is resolved. The test for reuse or a new agent, and the handling of a round where no route can be reused, is in [Multi-Route Review](references/multi-route-review.md). The completion test of a reused route lives in two places, here and there: change both together. Replacing a test with a pointer once lost two tests.
 
@@ -351,7 +376,7 @@ No open item passes either question below.
 
 - **Evidence complete**: each row of the Decision Table has the Evidence parts of section 1 and a property, or a checkable anchor. If it has neither, the row is not complete.
 - **Each open item is judgeable**: each disclosed item, and each item open at the stop, has two parts: a **reason not to change it**, and **one falsifiable test**. The test reads "if X occurs, this item changes to must-change". If the second part is missing, count the item as must-change. With a reason only, "I found nothing" takes the place of "it is false".
-- **The two products agree**: each `Decision N` in the plan has a row in the Decision Table. The sentence that the plan derives from that decision agrees with the "Selected implementation" of the row. If a number has no row, or the two texts disagree, the plan fails and the round does not pass.
+- **The two products agree**: each `Decision N` in the plan has a row in the Decision Table. The text gate decides the number: a cited `Decision N` with no row is a FAIL. The Author decides the meaning: the sentence that the plan derives from that decision agrees with the "Selected implementation" of the row. If the two texts disagree, the plan fails and the round does not pass.
 
 **Conditions that open no new round**
 
